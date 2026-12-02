@@ -64,6 +64,9 @@ b { font-weight: 700; }
 .check b { display: block; }
 .quote { background: var(--ink); color: #fff; border-radius: 2mm; padding: 3.5mm 4mm; font-family: "Inter Display", sans-serif; font-size: 11pt; font-weight: 800; line-height: 1.15; }
 .quote small { display: block; font-family: "Inter", sans-serif; font-size: 7pt; font-weight: 500; opacity: 0.8; margin-top: 1.5mm; }
+.cover { margin: 0; display: flex; flex-direction: column; gap: 1.4mm; }
+.cover img { width: 100%; height: auto; display: block; border-radius: 2mm; }
+.cover figcaption { font-size: 7.4pt; color: var(--mute); }
 .src { margin-top: auto; font-size: 6.4pt; color: var(--mute); line-height: 1.3; }
 </style>
 </head>
@@ -78,7 +81,7 @@ b { font-weight: 700; }
       <div class="sub">How to escape the dangers of AI-generated fakes</div>
     </div>
     <div class="body">
-      <div class="placeholder" style="height:34mm">IMAGE: eye-catcher<br>(e.g. face split in real / fake)</div>
+      <figure class="cover"><img src="cover.jpg" alt="Deepfake of Tom Cruise from the TODAY report"><figcaption>Real or fake? The “Tom Cruise” on the right is a <b>deepfake</b>.</figcaption></figure>
       <div class="def">
         <h3>Definition</h3>
         <p><b>Deepfakes</b> are videos, images or audio files that have been <b>digitally manipulated with artificial intelligence</b> (“deep learning” + “fake”).</p>
@@ -173,8 +176,6 @@ b { font-weight: 700; }
       <li><span class="tick">✓</span><span><b>Report fakes</b>Use the report function of the platform.</span></li>
     </ul>
     <div class="quote">Think before you click – check before you share.<small>A few seconds of checking can stop a fake.</small></div>
-    <div class="placeholder" style="height:22mm">IMAGE: smartphone / social media feed</div>
-    <div class="src">Sources: TODAY/NBC News: “Deep Fakes Are Becoming More Realistic Thanks To New Technology” (2021); Camden Town, Part A: Media and AI, p. 92.</div>
   </section>
 
 </div>
