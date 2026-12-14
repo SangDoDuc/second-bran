@@ -51,6 +51,35 @@ def extend():
     for ap in ("'", "’"):
         if ap not in G:
             G[ap] = [dict(g, top=-19.0) for g in G[","]]
+    # Code-Zeichen (Stand 14.12.2026): " aus “, _ aus -, [ ] aus Strichen des Bindestrichs
+    if '"' not in G:
+        G['"'] = [dict(g, top=-20.0) for g in G["“"]]
+    if "_" not in G:
+        G["_"] = [dict(g, top=1.0) for g in G["-"]]
+    if "[" not in G:
+        G["["] = [_bracket(g) for g in G["-"]]
+        G["]"] = [dict(b, alpha=b["alpha"][:, ::-1].copy()) for b in G["["]]
+    if "*" not in G:                                  # Sternchen = kleines + und x übereinander, hochgestellt
+        p, x = G["+"][0]["alpha"], G["x"][0]["alpha"]
+        star = np.maximum(_resize(p, 11, 11), _resize(x, 11, 11))
+        G["*"] = [dict(G["+"][0], alpha=star, top=-17.0)]
+
+
+def _resize(a, h, w):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((max(1, w), max(1, h)), Image.BICUBIC)
+    return np.asarray(im).astype(np.float32) / 255
+
+
+def _bracket(g):
+    a = g["alpha"]
+    t = a.shape[0]                                    # Strichdicke
+    H, W = 26, 8
+    out = np.zeros((H, W), np.float32)
+    out[:, :t] = np.maximum(out[:, :t], _resize(a.T, H, t))
+    bar = _resize(a, t, W)
+    out[:t] = np.maximum(out[:t], bar)
+    out[H - t:] = np.maximum(out[H - t:], bar)
+    return dict(g, alpha=out, top=-22.0)
 
 
 def missing(h, text):

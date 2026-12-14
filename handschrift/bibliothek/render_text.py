@@ -74,7 +74,10 @@ def render(mod, seed=7):
             paste(canvas, [(h.stretch(g["alpha"], w + 6), 0, 6)], X0 - 2, line_y())
             row += 2
             continue
-        x_start = {"b": TEXT_X, "+": TEXT_X, "−": TEXT_X, ">": TEXT_X + 18, "s": SUB_X + 30, "p": X0}[kind]
+        if kind[0] == "c":                                   # Code: c0, c1, c2 … = Einrückungsstufe
+            x_start = X0 + 20 + int(kind[1:]) * 40
+        else:
+            x_start = {"b": TEXT_X, "+": TEXT_X, "−": TEXT_X, ">": TEXT_X + 18, "s": SUB_X + 30, "p": X0}[kind]
         if kind in "b+−>" or kind == "s":
             mark = {"b": "-", "+": "+", "−": "−", "s": "-", ">": "→"}[kind]
             mp, _ = h.run(mark)
